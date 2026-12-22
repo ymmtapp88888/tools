@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>惣菜部門 業務ツール</title>
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --card:#FFFFFF;
+    --ink:#1F2A24;
+    --ink-soft:#5B6560;
+    --brand:#C7000A;
+    --brand-deep:#7B0006;
+    --tag:#B9762F;
+    --tag-bg:#FBEEDD;
+    --line:#E4E0D4;
+    --line-strong:#CFC9B8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    padding-bottom:40px;
+  }
+  header{
+    background:linear-gradient(180deg,var(--brand-deep) 0%,var(--brand) 100%);
+    color:#F5F2E8;
+    padding:30px 20px 26px;
+  }
+  header h1{
+    margin:0 0 4px;
+    font-size:1.4rem;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  header p{
+    margin:0;
+    font-size:.82rem;
+    color:#F5D8D8;
+  }
+
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:22px 16px 0;
+  }
+
+  .menu-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .menu-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:5px solid var(--brand);
+    border-radius:10px;
+    padding:16px 18px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .menu-item:hover{
+    background:#FFFBF5;
+    border-left-color:var(--brand-deep);
+  }
+  .menu-item .icon{
+    flex:0 0 auto;
+    width:42px;
+    height:42px;
+    border-radius:8px;
+    background:var(--tag-bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.35rem;
+  }
+  .menu-item .body{
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .menu-item .title{
+    font-weight:700;
+    font-size:1rem;
+    margin-bottom:2px;
+  }
+  .menu-item .desc{
+    font-size:.8rem;
+    color:var(--ink-soft);
+  }
+  .menu-item .chev{
+    flex:0 0 auto;
+    color:var(--ink-soft);
+    font-size:1.1rem;
+  }
+
+  .section-label{
+    font-size:.75rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+    margin:26px 0 10px 2px;
+  }
+
+  footer{
+    max-width:720px;
+    margin:34px auto 0;
+    padding:0 16px;
+    font-size:.72rem;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍱 惣菜部門 業務ツール</h1>
+  <p>Wakaba Walk店 ／ 冷惣菜・惣菜 部門</p>
+</header>
+
+<main>
+  <div class="section-label">日常業務</div>
+  <div class="menu-list">
+
+    <div id="menuBody"></div>
+
+  </div>
+</main>
+
+<footer>
+  ヤオコー ワカバウォーク店 惣菜部門内利用ツール
+</footer>
+
+<script>
+window.__onUnlock = function(txt){ document.getElementById('menuBody').outerHTML = txt; };
+
+/* ============ パスワード解錠 + 復号 ============================
+   データは AES-256-GCM で暗号化されている。鍵はパスワードから
+   PBKDF2-SHA256 (600,000回) で導出する。平文はファイル内に存在しない。
+   導出鍵は localStorage に保存するため、端末ごとに入力は初回のみ。
+   ============================================================== */
+(function(){
+  var SALT="GEtBj4VPmN4O/o28XE3fIg==", IV="cpZFmpoBAEbmt9n+", CT="IHIRd5y66NeU/GPnP4TaeQZJ1cSO6KrStoVn13ReB1iHCkzvt86kn9aID/KrbTOXoPuoOpdCJjAyEFDsYtFcFr56wk4D5Ua2Oc6fO6/Qez0vQ/mxo2F7hyjxF24xAfh/SEehkwPDv+ApNfYWnCGEXYH6MQNooJ3TD7emTOQsi9l01kReoMSKbwU67C4k+WJt4OCux5zCLNEwgIlBM0crOa/Ziybkaq7if/3c0gEjGo3Csau3z2uny/xRH8mHp2W4XHUeJlTXTEHttDEMl8BqbgZFUQBqYWZKZV5H0Oqc/H4m+djts0KHjPBM6NAUOr3vwWPR5Uunzg2fpbti8f6q8u2lC96YnxYCCJ9uuvQ3KUhKwCZ81DPvDRLZSpnlYB+J5CrDNzwKlScAcD/AsbomtJu5+t8D5X8VF3ySrnrSVQJ25B0nBCZDBl9QQGOwH8mVjyZzOuKL0leBdSxe4Nmxp4aE+Q+PlRnEHzh8B2oNEvkWGcq6clWsbyf4UaP+4onX6p5NIUuZXmVUo3225iWVgMHajFbm1hdRwwGJwVscJoA8P8rGLzUwvpSR3Z97G/gYKm5vyLbVd7GezDmoKTqYk2alnW24WWk3DM8mQu9+ayk+SPVKlnJSKXo7mbZLWrtYK9wXNrLWdyVNLb0fyWXEIedNZ0j3YOpslysMXe+HQppB4oaXoAMi90AKVulCbJqD0XfF7N6MIqmTvyHw0XjuB2wpiVnRmMsfQuq6P8yYqRqpCW6omALsEU7Wm3QdAigUqb8PaFJRmLF5qciqyyJ6RUWLxFDRnL6KeGuESvh7tUbKAyRZ1AbFjF2OGyyYGuj0zbGZHg7Mqc68J2SFw5Q9/Z7lbAG5T5wZzOGo8O86nVy7FwMDmVpt54i8Usn+F5QF5w6CxzXoqaeeaKwk9jL9Fc07uk9KslDo295/wEVSmj+IoMAW2vr7eCWg1Y+ZPHNWigI/xq4RBEExUPg/Gq1LlqnKebQkC5DSeXeA55NplsaZ0Bni0wM/SdLEkY7kaMjmc9QKlQJfLX2wTYBWkwOja2Xq/MEyU/6rByhZyqLbye8mc+Its07DU5gctLVAFoB7MoaBkhL/b6gbJHTGVxiEC1ZfNyDgAoPDQUk45ZOllBLv1q9Qh9qUJbOxK8uw8rkWkfCTITPqqxWEX9xcNIhCRbhnZAmNmxDhR2Fi36rouQ414hULRbdfJHc0kR6qVJNco6BTKTE6f9G2nnweR5sknrku6y5nap7ySFf1sCY1/lyEaHaOtYAAD0qSVBtJ0bwfp/AXXpmdnnDRryLoqQ==", LS="wkfam.key.v1";
+  var ov=null, ip=null, er=null, bt=null;
+  /* パスワード欄は「鍵が保存されていないとき」だけ作る。
+     解錠済みの端末ではページ内に input[type=password] が存在しないため、
+     iOS のパスワード保存の確認が毎回出ることがない。 */
+  function buildOverlay(){
+    if(ov) return;
+    ov=document.createElement("div");
+    ov.id="pwOverlay";
+    ov.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#0f1419;"
+      +"display:flex;flex-direction:column;align-items:center;justify-content:center;"
+      +"font-family:'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif;");
+    ov.innerHTML='<div style="font-size:2.5rem;margin-bottom:20px;">&#128274;</div>'
+      +'<div style="color:#f1ede2;font-size:1rem;letter-spacing:.12em;margin-bottom:6px;">パスワードを入力してください</div>'
+      +'<div style="color:rgba(241,237,226,.45);font-size:.72rem;margin-bottom:22px;">この端末では最初の1回だけです</div>'
+      +'<input id="pwInput" type="password" placeholder="password" autocomplete="current-password" '
+      +'style="background:rgba(255,255,255,.08);border:1px solid rgba(199,0,10,.45);border-radius:10px;'
+      +'padding:13px 20px;color:#f1ede2;font-size:1rem;text-align:center;letter-spacing:.12em;'
+      +'width:min(280px,76vw);outline:none;">'
+      +'<div id="pwErr" style="color:#ef8aa4;font-size:.78rem;margin-top:10px;height:18px;"></div>'
+      +'<button id="pwBtn" style="margin-top:12px;background:rgba(199,0,10,.18);border:1px solid rgba(199,0,10,.55);'
+      +'border-radius:10px;color:#f3c9cc;padding:11px 36px;font-size:.92rem;cursor:pointer;letter-spacing:.1em;">開く</button>';
+    document.body.appendChild(ov);
+    ip=ov.querySelector("#pwInput"); er=ov.querySelector("#pwErr"); bt=ov.querySelector("#pwBtn");
+    bt.addEventListener("click",submit);
+    ip.addEventListener("keydown",function(e){if(e.key==="Enter")submit();});
+    ip.focus();
+  }
+  function bd(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+  function be(b){var a=new Uint8Array(b),s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);}
+  if(!(window.crypto&&crypto.subtle)){
+    buildOverlay(); er.textContent="この環境では復号できません（HTTPSで開いてください）"; return;
+  }
+  function derive(pw){
+    return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"])
+      .then(function(k){return crypto.subtle.deriveBits(
+        {name:"PBKDF2",salt:bd(SALT),iterations:600000,hash:"SHA-256"},k,256);})
+      .then(function(b){return new Uint8Array(b);});
+  }
+  function decrypt(raw){
+    return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"])
+      .then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:bd(IV)},k,bd(CT));})
+      .then(function(p){return new TextDecoder().decode(p);});
+  }
+  function open_(raw,save){
+    return decrypt(raw).then(function(txt){
+      if(save){try{localStorage.setItem(LS,be(raw));}catch(e){}}
+      if(ov&&ov.parentNode) ov.parentNode.removeChild(ov);
+      window.__onUnlock(txt);
+      return true;
+    });
+  }
+  function submit(){
+    var pw=ip.value; if(!pw) return;
+    er.textContent="解錠中…"; bt.disabled=true;
+    derive(pw).then(function(raw){return open_(raw,true);})
+      .catch(function(){
+        er.textContent="パスワードが違います"; ip.value=""; bt.disabled=false; ip.focus();
+        setTimeout(function(){if(er.textContent==="パスワードが違います")er.textContent="";},2500);
+      });
+  }
+  var saved=null; try{saved=localStorage.getItem(LS);}catch(e){}
+  if(saved){
+    open_(bd(saved),false).catch(function(){
+      try{localStorage.removeItem(LS);}catch(e){}
+      buildOverlay();
+    });
+  } else { buildOverlay(); }
+})();
+</script>
+</body>
+</html>
