@@ -150,7 +150,7 @@ window.__onUnlock = function(txt){ document.getElementById('menuBody').outerHTML
    導出鍵は localStorage に保存するため、端末ごとに入力は初回のみ。
    ============================================================== */
 (function(){
-  var SALT="MTdqnGH9YMH4O5xZll9UMw==", IV="9/vMdQvkmy5glyAa", CT="1Fj64qBWE6UV/+Vp1fIEwi4x1fN+3lGHB3MENWg4Yvi2EJcF5coJw2yNivtNVnEsRze1e3OysjJ3N1yXRIfl8FiZD52XqCo1YoWHpqMF1DPuCWma27lybIszLFPmZ0TaKCi8W4JCMII5Q47TSqovBjqMs1jl/fY6wAaiCy9i1hwGYNDac+/quocC5hSezDcWFZvFjHRkvb69+SIiY2V4Qw3brVYtdJKnCkXD0puWNPttPMyog3ddlY3pXb3ahuGQqY3mw2rlEIFgLrlKzi5r+SFgVpbt0PI1t4DF+krAxO85nEZOmicbuiKxM5erjf9SQLF3kD7ZQP9b86TU0cZZ7zaSoD7eU7lnzMqd35/x2vxLy1qfcEh2XxmjkG3a1R2wMmsA73bxQoxnPrFihmA39S95R2ZeiSZYR9cHggavE8dWcp1YIXfQl/SO+BlzNa+dpfcHqC9o2OEZHBWbpZSV98C6HGbOf70/lFqLBcf+z35N27Tcqu/b2B/xKtjlzAx/9dadB2Su1nGN7DPaMaPp37ZMMFUdTa8mw4SwOdXH2U6qE/+q9kQOior/8KQwdnaaxILJh2AzCipgGyhoBxuT8WLpE9HKqBpllIfVDqE7kfNpYGmH6I0oFU84sUyvDfFkcfH1i0O2af6ZU8GC1JznLrbSzMEzSwUB0cDxsike9NV0letmSk1OHYaRdnP/q67qOnAF8zaVUet02dzB9Q/8zeYXUgIUyaHCGZKqpb5L1jALiRFgF2goYKKScYd9XQfmdlO9gQ0C44STX681RVv9R9J3dkzqQF5DI6Q/VKyND1B4Da2j52CeIeuYrzDVZiY3/OQSRDnjs9Kui2GZepdnh8cGFcc2eEPMUydUx7njVAGhNarazDlzlu1c5Zv58UjOewpNSoNQzQnpk24BZ6m39Yj1U+tTld5azMA52E3pzmX9yE4x4LL9gxcvnSmYw+TW7laDeDZxGKEEKbrusfZNalx2D/y9jJ7tWVl+bxsnSa19tAHR5KVlXVWLElVj7y8lg2Wk7idWBuHdth3IpH2kOb+RgV3I420foGZn7M4JHhyGsftGb7zxBQUHR0nhBTOkTQbBNAnkS6zu0Q1Hxr4hWG3CVmUSJZRzccqdbyiJThDOk83Y8PZ+TmssGBZ1cDiQoZAPajjOMG+5yU5ZjNs6KzckXPxo8dWwY9fdxFIV3FccR3/8b8QfbYMyzD2ZX9tJ3/g3b/+4CfhKW1njR4WBGPNgDYE3UrORr4Mby1YYrHx8aKfZM+fF+UQFgLvpqvYF5CRsFs6nb4RJP3gddg==", LS="wkfam.key.v1";
+  var SALT="BaIcKCUJu0mPnlPm1V6lHg==", IV="SUSYwKQuKzMg/cuR", CT="i2bYqTX7yUaj90+KMqpZEvXfHfB5ZzqyTT8kc52UhQu84Lzo6+f4o3EuYKcYTNRYG2QQ0kC92ot2fjK1QyiwzISZivQ889nhO1dV3H1sGinBKqDmZsCLyzYPAPnJzHpMrYfEUfDxCtncOM2VRei0XAz6deCYhX2w+UFGOkcRYpuKoMrrGT8nzHevIniexqfqYE6D7B9MbccKb672quUOa7AC90EXRDUZkFb/BX5GJo0rsiL91CT1Y0tOQcKeLCDgeOVemgODpSjFjCaXngdru2xTHzXClF5NMC0LjOYrb4JGhND1r3MRxzC35z342K20Fx0YFuGmmBEDfrwPRvCwggmBF5V50341wkCgSLzU4s80lMDwrzmbTbB4aly9Ug0uZzoLhuezhmI0Bdd4EgdZuyq8Jode4R0uEgN/PVmXHqVp1hjQi4dVEqSQ64y+u/DOHnE45AGV33CWFlkMmijHrqZ5c6M2FD5v6vc0osWrsku02KDq7Olicpb/56jeRh03c3nmaxJAgQpquwgy2Jg01GGxRmJTTsiUX30xJPSYgoQe+R7TkB57XM6FiScENAq8qEA5WvnoTXyUSLREd+cQJVPgi06ta8ojOHYOaU6ESlSD6ypCUL3OiHEQptSFyVkzAVswEsDjwtSMYOAD18iaF09LHHBeCmze1OaBbmJLNqiahzJaXZzZrSrPEYjYLJzqbKUxD/N1utQ2qsvExaTjKBHM4rsGbkAVT69MTQLnuZ8zvaa6rChELHDBxxnJIlkQt3rxdKgthpowVCBsluOMYpJ41iYxQM0V70EZ1rVDDCQ5C8Vhde7EXta86Fq84z0IPHjqweD6SirdABamF5aeBZQmMjA6aEJ2WrOWuzKO7v6KQyQQBATVjRb+ywGhnyVXh7E+751r/7CrL2xlZgMER0SSVVflKpVdXpAIvuLe7KzGUYR5Af123vLw3H3o4xX31Lds/3Li8p7OCTEhW6ElkQL/DOGk9Bqlg6j8+Dtnuh9iaxX9yp3v5e0i4IASsA6DuRCPrni52vjmAvCWB0fSgbUSh9+xX81KWcNVnHgkxHJAoeUQxqU6mUft3rS1VMCe9UAah0ipMATEEzxu1X6wY1PkBAAJ/skQQ6CvGQb41ph5h6kaMXAmaD3mn4L1XGImqh7mRtf3AuUEOeKNq+DujkPDcTxayqsKaoyLIOa0I9nArkv9ph4Mz/V2J7JP/r16xEuyuGhq5Q+xLrMMReHqwytJbvlXLK/yUF6yNv6ujADEWosbBEZlw1RdpG+QZYh5k9HzoXOtT4bcbIeX8A==", LS="wkfam.key.v1";
   var ov=null, ip=null, er=null, bt=null;
   /* パスワード欄は「鍵が保存されていないとき」だけ作る。
      解錠済みの端末ではページ内に input[type=password] が存在しないため、
@@ -198,7 +198,9 @@ window.__onUnlock = function(txt){ document.getElementById('menuBody').outerHTML
     return decrypt(raw).then(function(txt){
       if(save){try{localStorage.setItem(LS,be(raw));}catch(e){}}
       if(ov&&ov.parentNode) ov.parentNode.removeChild(ov);
-      window.__onUnlock(txt);
+      /* 復号は成功している。描画で失敗しても保存鍵は消さない
+         （消すと、以後ずっとパスワードを聞かれ続けるため） */
+      try{ window.__onUnlock(txt); }catch(e){ if(window.console) console.error(e); }
       return true;
     });
   }
